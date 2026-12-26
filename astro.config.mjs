@@ -26,6 +26,8 @@ export default defineConfig({
     plugins: [tailwindcss()],
     build: {
       cssMinify: "lightningcss",
+      // Keeps -webkit-backdrop-filter in minified CSS for Safari below 18
+      cssTarget: ["chrome111", "edge111", "firefox114", "safari16.4", "ios16.4"],
     },
   },
   integrations: [react(), sitemap()],
